@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Our Home: Design Reference</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,400..800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm and plain: a model shared for review; few colours, fine rules, air.
+   IDEA: an architect's presentation sheet: big render, numbered sheet tabs, a title block of measurements.
+   PICTURE: the Blender front elevation, full width, under a charcoal band like the house's own fins.
+   COLOUR and TYPE: charcoal fins, warm-white walls, brick accent; Archivo, condensed for labels.
+   LAYOUT: band title, hero render, floor tabs into the live model, render gallery, Blender download. */
+:root{color-scheme:light dark;
+  --bg:light-dark(#f6f2ea,#15171a);--panel:light-dark(#fffdf8,#1d2024);--ink:light-dark(#1d2024,#ece6da);
+  --mute:light-dark(#5d5a55,#a8a296);--rule:light-dark(#d9d2c4,#34373c);--char:#23272d;--charInk:#efe9df;
+  --brick:light-dark(#9b4a33,#d0795d);--brickSoft:light-dark(#f3e2da,#3a2721)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
+.top{background:var(--char);color:var(--charInk);padding-bottom:0}
+.top .intro{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:16px 48px;align-items:end}
+h1{font-size:clamp(32px,5vw,52px);line-height:1.05;margin:0;text-wrap:balance;font-weight:760;letter-spacing:-.01em}
+h2{font-size:clamp(24px,3vw,32px);line-height:1.1;margin:0 0 6px;text-wrap:balance;font-weight:720}
+h3{font-size:17px;margin:0 0 6px;font-weight:700}
+.lede{margin:0;color:#cfc8bb;max-width:60ch}
+.lbl{font-stretch:75%;font-weight:600;font-size:14px;color:var(--mute)}
+.top .lbl{color:#b6ae9f}
+.hero{margin:clamp(20px,3vw,36px) 0 0;position:relative}
+.hero img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border:1px solid #3a3f46;border-bottom:0;cursor:zoom-in}
+.hero figcaption{position:absolute;left:12px;bottom:12px;background:rgba(20,22,25,.78);color:#efe9df;font-size:13px;padding:6px 10px}
+.tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--rule)}
+.tab{display:block;text-decoration:none;padding:18px 18px 20px;border-right:1px solid var(--rule);background:var(--panel);min-height:44px}
+.tab:last-child{border-right:0}
+.tab b{display:flex;justify-content:space-between;align-items:baseline;font-size:20px;font-weight:720}
+.tab b span{font-size:13px;font-weight:600;color:var(--brick);font-stretch:75%}
+.tab p{margin:6px 0 0;color:var(--mute);font-size:15px;line-height:1.45}
+.tab:hover b,.tab:focus-visible b{color:var(--brick)}
+.tab:focus-visible,.btn:focus-visible,.shot:focus-visible{outline:3px solid var(--brick);outline-offset:-3px}
+.head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:8px 24px;margin-bottom:18px}
+.head p{margin:0;color:var(--mute);max-width:62ch}
+.gal{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.shot{margin:0;background:var(--panel);border:1px solid var(--rule);cursor:zoom-in;padding:0;text-align:left;font:inherit;color:inherit}
+.shot img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;background:var(--rule)}
+.shot span{display:block;padding:9px 12px;font-size:15px}
+.files{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:24px;background:var(--char);color:var(--charInk)}
+.files p,.files li{color:#d4cdc0}
+.btn{text-decoration:none;display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 20px;border:0;background:var(--brick);color:#fff;font:700 16px Archivo,sans-serif;cursor:pointer}
+.btn[disabled]{opacity:.6;cursor:progress}
+.files ol{margin:0;padding-left:20px}.files li{margin-bottom:8px}
+#dlmsg{min-height:1.5em;margin:10px 0 0;font-size:15px}
+kbd{font:inherit;font-weight:700;border:1px solid #6b6f75;padding:0 5px}
+footer{color:var(--mute);font-size:14px}
+dialog{border:0;padding:0;background:#111;max-width:96vw;max-height:94vh}
+dialog img{display:block;max-width:96vw;max-height:86vh;width:auto;height:auto}
+dialog p{margin:0;padding:8px 12px;color:#ddd;font-size:14px;display:flex;justify-content:space-between;gap:12px;align-items:center}
+dialog button{min-height:44px;padding:0 14px;background:#333;color:#fff;border:0;font:inherit;cursor:pointer}
+dialog::backdrop{background:rgba(0,0,0,.75)}
+.btn[hidden]{display:none}
+@media(max-width:900px){.top .intro,.files{grid-template-columns:minmax(0,1fr)}.gal{grid-template-columns:repeat(2,minmax(0,1fr))}.tabs{grid-template-columns:repeat(2,minmax(0,1fr))}.tab:nth-child(2){border-right:0}.tab:nth-child(-n+2){border-bottom:1px solid var(--rule)}}
+@media(max-width:600px){.gal,.tabs{grid-template-columns:minmax(0,1fr)}.tab{border-right:0;border-bottom:1px solid var(--rule)}}
+@media(prefers-reduced-motion:no-preference){.shot img,.hero img{transition:filter .2s}.shot:hover img{filter:brightness(1.06)}}
+</style>
+</head>
+<body>
+<header class="band top">
+  <div class="wrap intro">
+    <div>
+      <p class="lbl">For review and reference</p>
+      <h1>Our home in 3D</h1>
+    </div>
+    <p class="lede">The interactive 3D model, Blender renders and the Blender file of the house, built from the architect's working drawing.</p>
+  </div>
+  <figure class="hero wrap">
+    <img src="front.jpg" alt="Rendered front of the four-storey house in daylight: brick panels with white window surrounds, dark vertical fins, white floor bands, a framed glass balcony and a dark roof band" data-cap="Front elevation (Blender render)">
+    <figcaption>Front elevation, rendered in Blender</figcaption>
+  </figure>
+</header>
+
+<nav class="tabs" aria-label="Open the 3D model">
+  <a class="tab" href="model.html#house"><b>Whole house <span>3D model</span></b><p>Outside, site, gate and railing. The ground floor is shown as a shell.</p></a>
+  <a class="tab" href="model.html#floor-1"><b>1st floor <span>3D model</span></b><p>Living room, dining, kitchen, bedroom, bathroom and balcony.</p></a>
+  <a class="tab" href="model.html#floor-2"><b>2nd floor <span>3D model</span></b><p>Three bedrooms, bathroom, en-suite and balcony.</p></a>
+  <a class="tab" href="model.html#floor-3"><b>3rd floor <span>3D model</span></b><p>Bedroom, prayer room, bathroom, terrace with pergola and the stair to the roof.</p></a>
+</nav>
+
+<main>
+<section class="band">
+  <div class="wrap">
+    <div class="head">
+      <div><p class="lbl">Interactive</p><h2>Walk through it in 3D</h2></div>
+      <p>Each tab above opens the live model at that floor. Drag to turn, pinch or scroll to zoom, and tap a room to see its paint and light. "Low walls" lets you look down into the rooms; Day, Dusk and Night change the lighting.</p>
+    </div>
+    <div class="head" style="margin-top:34px">
+      <div><p class="lbl">Blender, Cycles renders</p><h2>Views of the finished house</h2></div>
+      <p>Tap a picture to see it large.</p>
+    </div>
+    <div class="gal" id="gal"></div>
+  </div>
+</section>
+
+<section class="band files">
+  <div>
+    <p class="lbl" style="color:#b6ae9f">Download</p>
+    <h2>Blender file</h2>
+    <p>One download with the Blender scene (<b>Our Home 3D.blend</b>, made in Blender 5.3, so open it in 5.3 or newer) and the same model as <b>Our Home 3D.glb</b> for other 3D programs that read glTF. Units are metres.</p>
+    <a class="btn" href="Our-Home-3D-Blender-files.zip" download="Our Home 3D - Blender files.zip">Download the Blender files (.zip, 2.2 MB)</a>
+  </div>
+  <div>
+    <h3>Opening it in Blender</h3>
+    <ol>
+      <li>Open <b>Our Home 3D.blend</b>. If Blender asks about running scripts, choose <b>Allow Execution</b>.</li>
+      <li>Press <kbd>N</kbd> and pick the <b>Our Home</b> tab on the right.</li>
+      <li>Use it to show one floor, lower the walls, paint every room, switch lights, look through the cameras and make a picture.</li>
+    </ol>
+  </div>
+</section>
+</main>
+
+<footer class="band"><div class="wrap">Model updated 3 December 2026.</div></footer>
+
+<dialog id="lb"><img id="lbimg" alt=""><p><span id="lbcap"></span><button type="button" id="lbx">Close</button></p></dialog>
+
+<script>
+{
+const SHOTS = [
+  ['front', 'Front elevation'], ['living', 'Living room, 1st floor'], ['dining', 'Dining and kitchen, 1st floor'],
+  ['bedroom', 'South-east bedroom, 2nd floor'], ['terrace', 'Terrace, 3rd floor'], ['aerial', 'Aerial view']
+];
+const $ = s => document.querySelector(s);
+$('#gal').innerHTML = SHOTS.map(([f, c]) => `<button class="shot" type="button" data-src="${f}.jpg" data-cap="${c}"><img src="${f}.jpg" alt="${c} (Blender render)" loading="lazy"><span>${c}</span></button>`).join('');
+
+const lb = $('#lb');
+const open = (src, cap) => { $('#lbimg').src = src; $('#lbimg').alt = cap; $('#lbcap').textContent = cap; try { lb.showModal(); } catch (e) { lb.setAttribute('open', ''); } };
+$('#gal').addEventListener('click', e => { const b = e.target.closest('.shot'); if (b) open(b.dataset.src, b.dataset.cap); });
+$('.hero img').addEventListener('click', e => open(e.target.src, e.target.dataset.cap));
+$('#lbx').addEventListener('click', () => lb.close());
+lb.addEventListener('click', e => { if (e.target === lb) lb.close(); });
+
+}
+</script>
+</body>
+</html>
